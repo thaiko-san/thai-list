@@ -63,5 +63,17 @@
     });
   });
 </script>
+<script>
+  (function () {
+    var base = 'https://abacus.jasoncameron.dev/hit/thaiko-thailist/';
+    function hit(k) { new Image().src = base + k + '?t=' + Date.now(); }
+    try {
+      var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date()).replace(/-/g, '');
+      hit('total');
+      hit('d' + day);
+      if (!localStorage.getItem('tl_seen')) { localStorage.setItem('tl_seen', '1'); hit('unique'); }
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
